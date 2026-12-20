@@ -9,6 +9,7 @@ import sys
 from . import council, gates
 from .adapters import ADAPTERS
 from .context import snapshot
+from .doctor import diagnose
 from .store import Conflict, board
 
 
@@ -35,6 +36,7 @@ def parser():
         return sub
 
     commands.add_parser("demo", help="Exercise an isolated example with scripted agents")
+    commands.add_parser("doctor", help="Inspect Git and board setup without changing files")
     command(commands, "init", "Create or reopen a local board", lambda b, a: {"board": "ready"})
     agents = group("agent", "Register agents and inspect capabilities")
     add = command(
@@ -238,6 +240,8 @@ def main(argv=None):
             from .demo import demo
 
             result = demo()
+        elif args.command == "doctor":
+            result = diagnose(args.project)
         else:
             with board(args.project, init=args.command == "init") as db:
                 result = args.handler(db, args)
@@ -245,6 +249,8 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             print(human(result))
+        if args.command == "doctor":
+            return 0 if result["ok"] else 1
         return 1 if running and result["result"] != "passed" else 0
     except (Conflict, ValueError, OSError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
         print(

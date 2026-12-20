@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `commons doctor` with plain-text and JSON setup diagnostics that leave project files unchanged.
+
 ## 0.1.0
 
 First release of Agent Commons. Give separate coding sessions a shared task board in one local Git working tree.

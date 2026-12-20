@@ -42,7 +42,9 @@ def git(root, *args):
     return result.stdout.strip()
 
 
-SCHEMA = """
+SCHEMA_VERSION = 1
+
+SCHEMA = f"""
 CREATE TABLE agents (
     id TEXT PRIMARY KEY, role TEXT NOT NULL, responsibility TEXT NOT NULL, skills TEXT NOT NULL
 );
@@ -75,7 +77,7 @@ CREATE TABLE seats (
     proposal TEXT, risk TEXT, builds_on TEXT REFERENCES agents, improvement TEXT,
     PRIMARY KEY (council, agent)
 );
-PRAGMA user_version=1;
+PRAGMA user_version={SCHEMA_VERSION};
 """
 
 
@@ -113,7 +115,7 @@ def board(path=".", *, init=False):
                     if statement.strip():
                         db.execute(statement)
             db.commit()
-        if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+        if db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
             raise Conflict("Unsupported board version. Check your Agent Commons installation.")
         yield Board(root, db)
     finally:

@@ -93,6 +93,7 @@ commons council decide 1 "Stream to a temporary file and rename on success." --b
 | Command | What it returns |
 | --- | --- |
 | `commons --json task list` | Open, claimed and completed tasks |
+| `commons doctor` or `commons --json doctor` | Git availability, project root, board presence, schema and ignore status |
 | `commons memory list --search dates` | Matches in the current revision of each note |
 | `commons memory history dates` | Every revision, newest first |
 | `commons context leo --format json` | A versioned working brief |
@@ -100,6 +101,12 @@ commons council decide 1 "Stream to a temporary file and rename on success." --b
 | `commons context leo --format github` or `--format notion` | An issue or block payload for review before sending |
 
 Use `--json` before the subcommand. Exit codes are `0` for success, `1` for an unsuccessful check and `2` for invalid input or a refused transition. Runtime errors go to stderr. Argument parsing uses standard argparse messages.
+
+Run `commons doctor` to diagnose setup problems, including before `commons init`. It reports the same
+five checks in plain text and JSON, exits `1` if any check fails or is skipped, and creates no files.
+It reads only board metadata and prints no notes, full paths, environment values or remote URLs.
+Unsupported schemas are reported without migration. If a board has pending SQLite WAL data, close
+writers so it can be checkpointed, then retry the diagnostic.
 
 ## Scope and trust
 
