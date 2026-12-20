@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
+      - name: Install schema validation for tests
+        run: python -m pip install jsonschema==4.26.0
       - run: python -m unittest discover -v
       - run: python examples/council.py
       - name: Install and exercise a wheel outside the checkout
@@ -26,6 +28,13 @@ jobs:
           cd "$RUNNER_TEMP"
           commons demo
           commons --help
+          python - <<'PY'
+          import json
+          from importlib.resources import files
+          from jsonschema import Draft202012Validator
+          schema = json.loads(files('agent_commons').joinpath('brief-v1.schema.json').read_text())
+          Draft202012Validator.check_schema(schema)
+          PY
       - name: Lint
         if: matrix.python == '3.13'
         run: |

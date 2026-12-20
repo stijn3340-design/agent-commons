@@ -1,0 +1,24 @@
+{
+  "schema": "agent-commons/brief-v1",
+  "repository": {
+    "head": null,
+    "branch": "main",
+    "landmarks": []
+  },
+  "agent": {
+    "id": "blue",
+    "role": "Reviewer",
+    "responsibility": "Review CSV exports",
+    "skills": [
+      "csv"
+    ]
+  },
+  "focus": null,
+  "assigned": [],
+  "available": [],
+  "memory": [],
+  "inbox": [],
+  "handovers": [],
+  "checks": [],
+  "decisions": []
+}

@@ -15,6 +15,29 @@ Do not redirect output into tracked files. Use private storage outside the check
 
 ## Write an adapter
 
+Validate JSON briefs with the published
+[brief v1 schema](../agent_commons/brief-v1.schema.json), a JSON Schema 2020-12 document.
+It is included in the wheel under `agent_commons/`. Validators can use a downloaded copy
+without importing the package. Every field emitted today is required, and `head` and `focus` accept
+null. Objects accept additional fields. Consumers must ignore fields they do not recognise so that
+new optional fields can be added within `agent-commons/brief-v1`. Removing or renaming a required
+field, changing its type or meaning, or expanding an enumerated value set requires a new brief version.
+
+The [empty](../examples/briefs/empty.json), [handover](../examples/briefs/handover.json) and
+[pending invitation](../examples/briefs/invitation.json) examples come from disposable boards.
+Commit IDs and creation timestamps are normalised for reproducibility. Pending proposal and risk
+text is absent from the invitation example. Regenerate and validate them with development tools.
+
+```sh
+python examples/generate_briefs.py
+python -m pip install jsonschema==4.26.0
+python -m unittest tests.test_brief_schema -v
+```
+
+CI validates both regenerated and saved examples. Without `jsonschema`, the standard-library suite
+still checks fixture generation and skips the schema validation tests. The CLI has no new runtime
+dependency.
+
 Read `commons context leo --format json` from standard input. The first version uses the schema identifier `agent-commons/brief-v1`. The focus task can be null. Commit IDs are null until the first commit. A brief contains agent details, suitable open tasks, current assignments, up to three handovers, current-cycle receipts, the five highest ranked notes, pending council actions and the last three decisions.
 
 ```sh

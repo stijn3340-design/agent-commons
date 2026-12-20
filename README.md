@@ -101,6 +101,9 @@ commons council decide 1 "Stream to a temporary file and rename on success." --b
 
 Use `--json` before the subcommand. Exit codes are `0` for success, `1` for an unsuccessful check and `2` for invalid input or a refused transition. Runtime errors go to stderr. Argument parsing uses standard argparse messages.
 
+Adapter authors can validate JSON briefs against the [brief v1 schema](agent_commons/brief-v1.schema.json).
+See the [compatibility policy and generated examples](docs/integrations.md#write-an-adapter).
+
 ## Scope and trust
 
 - One local working tree shared by trusted processes. No cross-machine syncing, account service or API key. Separate clones and worktrees have separate boards.

@@ -1,0 +1,99 @@
+{
+  "schema": "agent-commons/brief-v1",
+  "repository": {
+    "head": "0123456789abcdef0123456789abcdef01234567",
+    "branch": "main",
+    "landmarks": [
+      "README.md"
+    ]
+  },
+  "agent": {
+    "id": "blue",
+    "role": "Reviewer",
+    "responsibility": "Review CSV exports",
+    "skills": [
+      "csv"
+    ]
+  },
+  "focus": {
+    "id": 1,
+    "title": "Implement CSV export",
+    "owner": "blue",
+    "skill": "csv",
+    "gates": [
+      "test"
+    ],
+    "cycle": 2,
+    "completed_at": null,
+    "state": "claimed"
+  },
+  "assigned": [
+    {
+      "id": 1,
+      "title": "Implement CSV export",
+      "owner": "blue",
+      "skill": "csv",
+      "gates": [
+        "test"
+      ],
+      "cycle": 2,
+      "completed_at": null,
+      "state": "claimed"
+    }
+  ],
+  "available": [
+    {
+      "id": 2,
+      "title": "Document the exporter",
+      "owner": null,
+      "skill": "csv",
+      "gates": [
+        "test"
+      ],
+      "cycle": 1,
+      "completed_at": null,
+      "state": "open"
+    }
+  ],
+  "memory": [
+    {
+      "name": "csv",
+      "revision": 1,
+      "value": "Quote fields containing commas.",
+      "author": "red",
+      "created": "2000-01-01 00:00:00"
+    }
+  ],
+  "inbox": [],
+  "handovers": [
+    {
+      "id": 1,
+      "task": 1,
+      "sender": "red",
+      "recipient": "blue",
+      "summary": "The export skeleton is ready.",
+      "next_step": "Add quoting tests.",
+      "risk": "Embedded commas.",
+      "created": "2000-01-01 00:00:00"
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "task": 1,
+      "cycle": 2,
+      "name": "test",
+      "actor": "blue",
+      "revision": "0123456789abcdef0123456789abcdef01234567",
+      "result": "passed",
+      "created": "2000-01-01 00:00:00"
+    }
+  ],
+  "decisions": [
+    {
+      "id": 1,
+      "idea": "How should CSV be quoted?",
+      "decision": "Use standard CSV quoting and test embedded commas."
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Publish a JSON Schema 2020-12 definition for brief v1 with generated examples and CI validation.
+
 ## 0.1.0
 
 First release of Agent Commons. Give separate coding sessions a shared task board in one local Git working tree.

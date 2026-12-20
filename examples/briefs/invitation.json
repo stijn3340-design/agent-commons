@@ -1,0 +1,35 @@
+{
+  "schema": "agent-commons/brief-v1",
+  "repository": {
+    "head": "0123456789abcdef0123456789abcdef01234567",
+    "branch": "main",
+    "landmarks": [
+      "README.md"
+    ]
+  },
+  "agent": {
+    "id": "blue",
+    "role": "Reviewer",
+    "responsibility": "Review CSV exports",
+    "skills": [
+      "csv"
+    ]
+  },
+  "focus": null,
+  "assigned": [],
+  "available": [],
+  "memory": [],
+  "inbox": [
+    {
+      "id": 1,
+      "idea": "Review the export design",
+      "stage": "review",
+      "waiting_for": [
+        "blue"
+      ]
+    }
+  ],
+  "handovers": [],
+  "checks": [],
+  "decisions": []
+}

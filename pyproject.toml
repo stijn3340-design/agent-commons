@@ -24,5 +24,8 @@ commons = "agent_commons.cli:main"
 [tool.setuptools]
 packages = ["agent_commons"]
 
+[tool.setuptools.package-data]
+agent_commons = ["*.schema.json"]
+
 [tool.ruff]
 line-length = 96

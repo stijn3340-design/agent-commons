@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/stijn3340-design/agent-commons/main/agent_commons/brief-v1.schema.json",
+  "title": "Agent Commons brief v1",
+  "description": "The JSON working brief emitted by commons context. Consumers accept additional fields for forward compatibility.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "agent-commons/brief-v1"
+    },
+    "repository": {
+      "$ref": "#/$defs/repository"
+    },
+    "agent": {
+      "$ref": "#/$defs/agent"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/task"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assigned": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "available": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "memory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/memory"
+      }
+    },
+    "inbox": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/invitation"
+      }
+    },
+    "handovers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/handover"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "repository",
+    "agent",
+    "focus",
+    "assigned",
+    "available",
+    "memory",
+    "inbox",
+    "handovers",
+    "checks",
+    "decisions"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branch": {
+          "type": "string"
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "head",
+        "branch",
+        "landmarks"
+      ],
+      "additionalProperties": true
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "responsibility": {
+          "type": "string"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "responsibility",
+        "skills"
+      ],
+      "additionalProperties": true
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skill": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "open",
+            "claimed",
+            "done"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "owner",
+        "skill",
+        "gates",
+        "cycle",
+        "completed_at",
+        "state"
+      ],
+      "additionalProperties": true
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "value": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "revision",
+        "value",
+        "author",
+        "created"
+      ],
+      "additionalProperties": true
+    },
+    "invitation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idea": {
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "review",
+            "refine",
+            "decide"
+          ]
+        },
+        "waiting_for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "idea",
+        "stage",
+        "waiting_for"
+      ],
+      "additionalProperties": true
+    },
+    "handover": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sender": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "next_step": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "task",
+        "sender",
+        "recipient",
+        "summary",
+        "next_step",
+        "risk",
+        "created"
+      ],
+      "additionalProperties": true
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "task",
+        "cycle",
+        "name",
+        "actor",
+        "revision",
+        "result",
+        "created"
+      ],
+      "additionalProperties": true
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idea": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "idea",
+        "decision"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

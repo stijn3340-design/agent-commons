@@ -1,4 +1,6 @@
 include CONTRIBUTING.md SECURITY.md ROADMAP.md CHANGELOG.md
 recursive-include docs *.md *.svg
 recursive-include examples *.py
+recursive-include examples/briefs *.json
+include agent_commons/brief-v1.schema.json
 recursive-include tests *.py
