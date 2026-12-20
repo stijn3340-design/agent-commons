@@ -98,6 +98,7 @@ commons council decide 1 "Stream to a temporary file and rename on success." --b
 | `commons context leo --format json` | A versioned working brief |
 | `commons context leo --format codex` or `--format claude` | Markdown for a fresh agent session |
 | `commons context leo --format github` or `--format notion` | An issue or block payload for review before sending |
+| `commons context leo --exclude-memory internal --exclude-memory credentials` | A brief omitting those exact memory keys in any output format |
 
 Use `--json` before the subcommand. Exit codes are `0` for success, `1` for an unsuccessful check and `2` for invalid input or a refused transition. Runtime errors go to stderr. Argument parsing uses standard argparse messages.
 

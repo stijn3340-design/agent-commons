@@ -192,12 +192,19 @@ def parser():
         "context",
         "Generate a local brief without sending data",
         lambda b, a: ADAPTERS[a.format or ("json" if a.json else "markdown")](
-            snapshot(b, a.agent, a.task)
+            snapshot(b, a.agent, a.task, exclude_memory=a.exclude_memory)
         ),
         "agent",
     )
     brief.add_argument("--task", type=int)
     brief.add_argument("--format", choices=sorted(ADAPTERS))
+    brief.add_argument(
+        "--exclude-memory",
+        action="append",
+        default=[],
+        metavar="KEY",
+        help="Omit an exact memory key from the brief (repeatable)",
+    )
     return cli
 
 

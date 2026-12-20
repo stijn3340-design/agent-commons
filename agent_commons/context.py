@@ -39,7 +39,7 @@ def terms(value):
     return set(re.findall(r"[\w]{3,}", value.casefold()))
 
 
-def brief(board, who, task=None):
+def brief(board, who, task=None, *, exclude_memory=()):
     agent = board.agent(who)
     tasks = board.tasks()
     owned = [t for t in tasks if t["owner"] == who and t["state"] == "claimed"]
@@ -63,7 +63,12 @@ def brief(board, who, task=None):
     def score(note):
         return 3 * len(query & terms(note["name"])) + len(query & terms(note["value"]))
 
-    memory = sorted(board.notes(), key=score, reverse=True)[:5]
+    excluded = set(exclude_memory)
+    memory = sorted(
+        (note for note in board.notes() if note["name"] not in excluded),
+        key=score,
+        reverse=True,
+    )[:5]
     return {
         "schema": "agent-commons/brief-v1",
         "repository": repository(board.root),
@@ -80,8 +85,8 @@ def brief(board, who, task=None):
     }
 
 
-def snapshot(board, who, task=None):
+def snapshot(board, who, task=None, *, exclude_memory=()):
     # Keep one read snapshot across tasks, checks, memory and transfers.
     board.db.execute("BEGIN")
     with board.db:
-        return brief(board, who, task)
+        return brief(board, who, task, exclude_memory=exclude_memory)

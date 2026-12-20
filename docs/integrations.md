@@ -25,4 +25,16 @@ See [the example](../examples/next_step.py). A renderer inside the package is a 
 
 ## Context selection
 
+Repeat `--exclude-memory KEY` to omit exact, case-sensitive memory keys from an export.
+The shared brief builder filters them before ranking and selecting the top five notes, so the
+option applies to JSON, Markdown, Codex, Claude Code, GitHub and Notion output.
+
+```sh
+commons context leo --format github --exclude-memory internal --exclude-memory credentials
+```
+
+Exclusions affect this export only. Stored memory and its revision history stay intact. With no
+exclusions, context selection is unchanged. Review every export before sharing it. Copies of the
+same text in another memory key, a handover or a council decision still appear in the brief.
+
 Project context reads the branch name, HEAD and filenames from a fixed list of tracked root manifests and guidance files. It does not read their bodies. Memory is ranked by overlapping words in the role, responsibilities, skills and task title. A match in a key counts three times as much as one in a value. Ties favor recent notes. Readers get current revisions only. Use `commons memory history KEY` for the audit trail.

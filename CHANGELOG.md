@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add repeatable `context --exclude-memory KEY` exports that omit exact memory keys before ranking.
+
 ## 0.1.0
 
 First release of Agent Commons. Give separate coding sessions a shared task board in one local Git working tree.

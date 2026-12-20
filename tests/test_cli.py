@@ -10,6 +10,77 @@ from .test_board import Project
 
 
 class TestCLI(Project):
+    def test_context_excludes_exact_memory_keys_in_every_format(self):
+        self.b.remember("omit-one", "old excluded value", "red")
+        self.b.remember("omit-one", "current excluded value", "red")
+        self.b.remember("omit-two", "second excluded value", "red")
+        self.b.remember("public-note", "keep this public note", "red")
+        histories = {key: self.b.history(key) for key in ("omit-one", "omit-two")}
+        for output in (None, "json", "markdown", "codex", "claude", "github", "notion"):
+            with self.subTest(output=output):
+                options = ["--format", output] if output else []
+                result = json.dumps(
+                    self.call(
+                        "context",
+                        "red",
+                        *options,
+                        "--exclude-memory",
+                        "omit-one",
+                        "--exclude-memory",
+                        "omit-two",
+                    )
+                )
+                for text in (
+                    "omit-one",
+                    "current excluded value",
+                    "old excluded value",
+                    "omit-two",
+                    "second excluded value",
+                ):
+                    self.assertNotIn(text, result)
+                self.assertIn("public-note", result)
+                self.assertIn("keep this public note", result)
+        for key, history in histories.items():
+            self.assertEqual(self.b.history(key), history)
+        self.assertIn("current excluded value", json.dumps(self.call("context", "red")))
+
+    def test_context_filters_before_ranking_and_limiting(self):
+        for index in range(5):
+            self.b.remember(f"public-{index}", "ordinary note", "red")
+        self.b.remember("csv", "highly relevant excluded note", "red")
+        result = self.call("context", "red", "--exclude-memory", "csv")
+        self.assertEqual(
+            {note["name"] for note in result["memory"]}, {f"public-{i}" for i in range(5)}
+        )
+
+    def test_context_unknown_or_repeated_exclusions_preserve_default(self):
+        self.b.remember("csv", "visible note", "red")
+        default = self.call("context", "red")
+        self.assertEqual(default, self.call("context", "red", "--exclude-memory", "unknown"))
+        self.assertEqual(default, self.call("context", "red", "--exclude-memory", "CSV"))
+        self.assertEqual(
+            [],
+            self.call("context", "red", "--exclude-memory", "csv", "--exclude-memory", "csv")[
+                "memory"
+            ],
+        )
+        self.b.remember("csv-detail", "retain related key", "red")
+        self.assertEqual(
+            ["csv-detail"],
+            [
+                note["name"]
+                for note in self.call("context", "red", "--exclude-memory", "csv")["memory"]
+            ],
+        )
+
+    def test_memory_exclusion_does_not_redact_handover_copies(self):
+        self.b.remember("private", "copied text", "red")
+        task = self.b.add("Export", assign="red")
+        self.b.handover(task["id"], "red", "blue", "copied text", "Review", "Disclosure")
+        result = self.call("context", "blue", "--exclude-memory", "private")
+        self.assertEqual(result["memory"], [])
+        self.assertEqual(result["handovers"][0]["summary"], "copied text")
+
     def call(self, *args, code=0):
         proc = subprocess.run(
             [
